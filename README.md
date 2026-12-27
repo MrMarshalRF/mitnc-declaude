@@ -42,7 +42,7 @@ A model refusal, data modification, fallback, account suspension and successful 
 
 ## Release channels
 
-Native archives and the private GHCR container are described in the [release guide](docs/releases.md). Published assets appear on the repository's [Releases page](https://github.com/MrMarshalRF/mitnc-declaude/releases); private repository/package access is required. The guide explains target triples, checksums, archive inventories and the container's limits. No crates.io package is published.
+Native archives and tracked source archives are described in the [release guide](docs/releases.md). Published assets appear on the repository's [Releases page](https://github.com/MrMarshalRF/mitnc-declaude/releases); private repository access is required. The guide explains target triples, checksums and archive inventories. No crates.io package is published.
 
 ## Build and check
 

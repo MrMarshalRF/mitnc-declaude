@@ -1,7 +1,8 @@
 # Release delivery
 
-Version 0.1.0 is delivered through GitHub Releases and a private GHCR package.
-Access requires repository/package permission. There is no crates.io publication
+Version 0.1.0 is delivered as native and source archives through GitHub Releases.
+Access to this private repository's releases requires repository permission.
+There is no crates.io publication
 and no release-signature claim. `SHA256SUMS` and `SHA256SUMS.json` detect changed
 bytes; they do not authenticate a publisher.
 
@@ -37,31 +38,19 @@ It selects the locked resolved graph filtered for the producer target, including
 workspace dev/build dependencies, and is an inventory, not legal
 certification. Third-party licenses continue to apply to their respective code.
 
-The Linux amd64 container packages the CLI only. Its Rust builder and Debian
-runtime both use bookworm, it runs as numeric UID/GID `65532:65532`, and it exposes
-no port or volume. The image has no built-in HTTP/MCP server. A caller can run
-`--check --json`, or explicitly supply an existing executable after `--`.
-The default command displays help. CI tests allow, deny and audit behavior with
-network disabled, no mounts, read-only root filesystem and dropped capabilities;
-it records and removes only the exact test container IDs. Containers share the
-host kernel and do not provide authenticated model identification.
-
 The release workflow accepts only `v0.1.0` and its exact 40-character accepted
 commit, verifies the repository remains private, and builds native archives
-before release promotion. Container publication has its own scoped
-`packages: write` job, uses the standard GitHub-provided token, and verifies
-actual package `visibility == private` through the GitHub API. It performs no
-visibility-changing operation. An inaccessible/unknown package API result is a
-failed verification, not proof of privacy. Publication jobs do not run on pull
+before release promotion. Publication jobs do not run on pull
 requests or arbitrary branch refs. A failed or uncertain publication must be
-reconciled against its existing run, release and digest before a rerun.
+reconciled against its existing run, release and exact asset identity before a rerun.
 
 Before tagging, review the exact source diff and payload inventory, pass the
-scoped checks and commit accepted files. To prepare the release, push the exact
+scoped checks and commit accepted files. Wait for that main commit's CI to pass.
+To prepare the release, push the exact
 accepted tag or dispatch the release workflow on that tag with the matching
 `revision` input. The workflow uploads a draft release and reads its complete
-assets back before final promotion, after native packaging and private
-container verification.
-Never retry an unknown publish by deleting/recreating a tag or package. Keep the
-prior accepted release/digest available for rollback; consumers select a prior
-archive or immutable image digest explicitly, with no automatic installation.
+assets back before final promotion, after native packaging and complete
+checksum verification.
+Never retry an unknown publish by deleting/recreating a tag or release. Keep
+previously accepted archives available for rollback; consumers select a prior
+archive explicitly, with no automatic installation.

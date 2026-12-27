@@ -37,7 +37,7 @@ DOCUMENTS = (
 SOURCE_FILES = {
     "Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "SECURITY.md",
     "CHANGELOG.md", "SUPPORT.md", "THIRD_PARTY_NOTICES.md",
-    "mitnc.example.toml", ".gitignore", "Dockerfile", ".dockerignore",
+    "mitnc.example.toml", ".gitignore",
 }
 SOURCE_PREFIXES = ("src/", "crates/", "examples/", "docs/", "packaging/", ".github/workflows/")
 DENIED_PARTS = {".git", "target", "work", "__pycache__", "node_modules"}

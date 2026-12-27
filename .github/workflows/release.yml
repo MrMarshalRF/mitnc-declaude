@@ -89,82 +89,8 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 7
-  container:
-    needs: [identity, native, source]
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      packages: write
-    outputs:
-      digest: ${{ steps.publish.outputs.digest }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.identity.outputs.revision }}
-          persist-credentials: false
-      - name: Install tested dependency metadata toolchain
-        run: rustup toolchain install 1.99.1 --profile minimal
-      - name: Prepare notices, build and test exact candidate
-        env:
-          RUSTUP_TOOLCHAIN: 1.99.1
-        shell: bash
-        run: |
-          set -euo pipefail
-          python packaging/release.py notices --target x86_64-unknown-linux-gnu --out .container-notices
-          mkdir evidence
-          docker build --pull --platform linux/amd64 --build-arg SOURCE_REVISION='${{ needs.identity.outputs.revision }}' -t mitnc-candidate .
-          docker image inspect mitnc-candidate > evidence/image.json
-          python packaging/container_smoke.py mitnc-candidate --report evidence/container-smoke.json
-      - name: Publish tested image and verify actual package privacy
-        id: publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY" --jq '.private' | grep -x true
-          owner="${GITHUB_REPOSITORY_OWNER,,}"
-          package="${GITHUB_REPOSITORY#*/}"
-          image="ghcr.io/$owner/$package:0.1.0"
-          owner_type="$(gh api "users/$GITHUB_REPOSITORY_OWNER" --jq .type)"
-          if test "$owner_type" = Organization; then
-            endpoint="orgs/$GITHUB_REPOSITORY_OWNER/packages/container/$package"
-          else
-            endpoint="users/$GITHUB_REPOSITORY_OWNER/packages/container/$package"
-          fi
-          # Existing public/internal packages must fail before any image push.
-          if gh api "$endpoint" --jq '{name,visibility,repository:{full_name:.repository.full_name,private:.repository.private}}' > evidence/package-before.json 2> evidence/package-before-status.txt; then
-            python -c 'import json,os; p=json.load(open("evidence/package-before.json")); assert p["visibility"]=="private"; assert p["repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]; assert p["repository"]["private"] is True'
-            gh api "$endpoint/versions" --paginate --jq '.[].metadata.container.tags[]' > evidence/package-existing-tags.txt
-            if grep -qx '0.1.0' evidence/package-existing-tags.txt; then
-              echo 'Version 0.1.0 already exists; reconcile its original publish instead of overwriting it.' >&2
-              exit 1
-            fi
-          else
-            grep -q 'HTTP 404' evidence/package-before-status.txt
-          fi
-          # No token value appears in argv or output; standard fixed provider consumer.
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag mitnc-candidate "$image"
-          docker push "$image"
-          digest="$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')"
-          test -n "$digest"
-          printf '%s\n' "$digest" > evidence/container-digest.txt
-          gh api "$endpoint" --jq '{name,visibility,repository:{full_name:.repository.full_name,private:.repository.private}}' > evidence/package-privacy.json
-          python -c 'import json,os; p=json.load(open("evidence/package-privacy.json")); assert p["visibility"]=="private"; assert p["repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]; assert p["repository"]["private"] is True'
-          docker logout ghcr.io
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - name: Preserve safe container evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: container-evidence
-          path: evidence/*
-          if-no-files-found: warn
-          retention-days: 14
   release:
-    needs: [identity, native, source, container]
+    needs: [identity, native, source]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -186,14 +112,13 @@ jobs:
       - name: Verify final inventory, create draft, upload exact bytes, publish
         env:
           GH_TOKEN: ${{ github.token }}
-          CONTAINER_DIGEST: ${{ needs.container.outputs.digest }}
         shell: bash
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY" --jq '.private' | grep -x true
           python packaging/release.py checksums --out dist --targets x86_64-unknown-linux-gnu x86_64-pc-windows-msvc --macos-native
           python packaging/release.py verify-assets --out dist
-          printf 'MITNC 0.1.0\n\nNative archives and tracked source, with unsigned SHA-256 inventories.\nPrivate Linux amd64 CLI image: `%s`\n\nSee CHANGELOG.md and docs/releases.md at revision %s.\n' "$CONTAINER_DIGEST" '${{ needs.identity.outputs.revision }}' > release-notes.md
+          printf 'MITNC 0.1.0\n\nNative archives and tracked source, with unsigned SHA-256 inventories.\n\nSee CHANGELOG.md and docs/releases.md at revision %s.\n' '${{ needs.identity.outputs.revision }}' > release-notes.md
           gh release create v0.1.0 --verify-tag --draft --title 'MITNC 0.1.0' --notes-file release-notes.md dist/*
           mkdir readback
           gh release download v0.1.0 --dir readback --pattern '*'
