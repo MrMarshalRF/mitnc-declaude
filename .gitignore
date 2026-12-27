@@ -1,5 +1,6 @@
 /target/
 /work/
+/.container-notices/
 **/config-doctensa.toml
 **/config-doctensa.toml.lock
 **/config-doctensa.toml.history/

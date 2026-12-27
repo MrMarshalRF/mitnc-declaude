@@ -1,0 +1,26 @@
+# Deny by default; no work, target, local configuration, Git or credentials.
+**
+!Cargo.toml
+!Cargo.lock
+!LICENSE
+!README.md
+!SECURITY.md
+!CHANGELOG.md
+!THIRD_PARTY_NOTICES.md
+!src/
+!src/**
+!crates/
+!crates/**
+!Dockerfile
+!.container-notices/
+!.container-notices/**
+**/target
+**/work
+**/.git
+**/config-doctensa.toml*
+**/.env*
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+**/*.sqlite*
