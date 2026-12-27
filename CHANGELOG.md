@@ -1,5 +1,9 @@
 # Patch Notes
 
+## Unreleased
+
+- Reworked the README with a new cover, simple launch examples and concise English.
+
 ## 0.1.0
 
 - Added offline policy scoring, IPv4/IPv6 radix matching, bounded HTTP/MCP parsers and optional CIDR-cache loading.

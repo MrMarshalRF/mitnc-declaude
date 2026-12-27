@@ -1,16 +1,57 @@
 # MITNC-DeClaude
 
+![No Claude. A local guard for your tools.](docs/assets/readme-hero.svg)
+
 [![Star on GitHub](https://img.shields.io/badge/GitHub-Star%20this%20project-181717?logo=github)](https://github.com/MrMarshalRF/mitnc-declaude/stargazers)
 
-Shields for science.
+**Let your tools refuse Claude.**
 
-MITNC-DeClaude is an offline-first Rust library and executable wrapper for maintainers who choose to refuse clients carrying Claude/Anthropic policy signals. It provides explicit decisions and reason IDs for local programs, HTTP services and MCP integrations.
+MITNC-DeClaude checks for known Claude/Anthropic markers and returns **allow** or **block**. The command wrapper applies that result **before a program starts**. The Rust and C ABI libraries let you add the same check to your own app.
 
-**License:** MIT-derived **source-available**, with a full **No Claude** restriction. Everyone else receives the permissions described in [LICENSE](LICENSE). This is not the standard MIT License or OSI-approved open source. Technical policy configuration does not waive the license restriction.
+Checks run offline. Updating IP data is optional and explicit.
 
-The [CI workflow](https://github.com/MrMarshalRF/mitnc-declaude/actions/workflows/ci.yml) runs tests, formatting, lints, builds and packaging checks on Windows, Linux and macOS. Local Windows checks also exercised the C and Python DLL consumers. This is a bounded implementation of the broader design; see [coverage and limits](#coverage-and-limits).
+**License:** [MITNC (No Claude)](LICENSE) · source-available.
 
-Binary dependency notices are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The project's own code and documentation use [MITNC](LICENSE).
+[Get CLI and SDK](https://github.com/MrMarshalRF/mitnc-declaude/releases/tag/v0.1.0) · [How to use it](#how-to-use-it) · [Why this exists](#why-this-exists) · [Limits](#coverage-and-limits)
+
+## What happens to a launch?
+
+Two examples using the command wrapper in **blocking (enforce) mode**:
+
+![A known Claude Code marker blocks the launch before the program starts. A normal launch with no deny rule starts the program.](docs/assets/readme-flow.svg)
+
+**Audit mode reports and continues.** Markers can be hidden or faked; they are not proof of which AI model made a request.
+
+Library and server integrations apply the check inside the app. The host must enforce the result. This is an access check, not a sandbox or a backup system.
+
+## How to use it
+
+| You have | Add | Start here |
+| --- | --- | --- |
+| An existing program | Command wrapper | `mitnc-exec -- python my_program.py` |
+| A Rust app | Rust guard | `mitnc::guard_or_exit()` before application work |
+| C, Python or another language | C ABI SDK | [Header](crates/mitnc-ffi/include/mitnc.h) and [examples](#c-abi-and-other-languages) |
+| An HTTP service or MCP host | Server integration | [HTTP and MCP helpers](#http-and-mcp) |
+
+Native release archives contain the command tools, shared/static C ABI libraries, header and examples. The source archive contains the Rust crates. See the [release guide](docs/releases.md) for platform targets and unsigned checksums.
+
+## Why this exists
+
+Software owners should be able to decide which AI clients may use their tools. This project offers a way to enforce that choice at an application's entry points.
+
+| Concern | Existing evidence and context |
+| --- | --- |
+| Research data | Published accounts of changed or omitted data, with different levels of verification |
+| Scientific access | Program-specific gates affecting biology and AI-research capabilities |
+| Defensive cybersecurity | Provider-controlled verification tiers for broader security capabilities |
+| Account continuity | Large-scale enforcement, appeal reversals and disputed lockout reports |
+
+These are separate incidents and policies, not proof of a universal mechanism. The source record and its qualifications are preserved below.
+
+## Sources and context
+
+<details>
+<summary>Read the sources, reported incidents and their limitations</summary>
 
 ## Why this project exists
 
@@ -39,6 +80,16 @@ Anthropic's [Transparency Hub](https://www.anthropic.com/transparency/system-tru
 Users have also published [disputed suspension reports](https://github.com/anthropics/claude-code/issues/118253) and [reports of continued lockouts after reinstatement notices](https://github.com/anthropics/claude-code/issues/51588). Their individual causes and policy compliance were not independently verified here. These reports and the provider's own reversal figures support concern about continuity and appeals; they do not justify calling every ban unfounded.
 
 A model refusal, data modification, fallback, account suspension and successful appeal are different events. Anthropic's [Usage Policy](https://www.anthropic.com/legal/aup) itself distinguishes output blocking from a policy violation. MITNC-DeClaude is a maintainer-selected client access guard. It does not restore accounts, undo data loss or authenticate which model produced an arbitrary request.
+
+</details>
+
+## License and project status
+
+**License:** MIT-derived **source-available**, with a full **No Claude** restriction. Everyone else receives the permissions described in [LICENSE](LICENSE). This is not the standard MIT License or OSI-approved open source. Technical policy configuration does not waive the license restriction.
+
+The [CI workflow](https://github.com/MrMarshalRF/mitnc-declaude/actions/workflows/ci.yml) runs tests, formatting, lints, builds and packaging checks on Windows, Linux and macOS. Local Windows checks also exercised the C and Python DLL consumers. This is a bounded implementation of the broader design; see [coverage and limits](#coverage-and-limits).
+
+Binary dependency notices are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The project's own code and documentation use [MITNC](LICENSE).
 
 ## Release channels
 
@@ -184,4 +235,3 @@ The chart refreshes subject to the service's availability and image-cache delays
 ## Optional support
 
 [SUPPORT.md](SUPPORT.md) lists optional contribution details for this project. Support is voluntary.
-
