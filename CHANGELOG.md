@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Reworked the README with a new cover, simple launch examples and concise English.
+- Updated README access and star-history text for the public repository.
 
 ## 0.1.0
 

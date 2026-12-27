@@ -93,7 +93,7 @@ Binary dependency notices are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_
 
 ## Release channels
 
-Native archives and tracked source archives are described in the [release guide](docs/releases.md). Published assets appear on the repository's [Releases page](https://github.com/MrMarshalRF/mitnc-declaude/releases); private repository access is required. The guide explains target triples, checksums and archive inventories. No crates.io package is published.
+Native archives and tracked source archives are described in the [release guide](docs/releases.md). Published assets appear on the repository's [Releases page](https://github.com/MrMarshalRF/mitnc-declaude/releases). The guide explains target triples, checksums and archive inventories. No crates.io package is published.
 
 ## Build and check
 
@@ -213,18 +213,18 @@ The guards do not automatically open research files or session transcripts, and 
 
 ## Stars and community
 
-If this project is useful, [star it on GitHub](https://github.com/MrMarshalRF/mitnc-declaude/stargazers). The badge above links to the repository's own stargazer page and does not invent a public star count for a private repository.
+If this project is useful, [star it on GitHub](https://github.com/MrMarshalRF/mitnc-declaude/stargazers). The badge above links to this repository's stargazer page.
 
 <details>
-<summary>Star history for the future public repository</summary>
+<summary>Star history</summary>
 
-Star History uses public GitHub data, so its chart is unavailable while this repository is private. No access token is embedded in the image URL. Changing visibility is a separate maintainer decision.
+Star History uses public GitHub data to chart this repository's stars.
 
 <a href="https://www.star-history.com/?repos=MrMarshalRF%2Fmitnc-declaude&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MrMarshalRF/mitnc-declaude&amp;type=date&amp;theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MrMarshalRF/mitnc-declaude&amp;type=date" />
-    <img alt="GitHub star history for MITNC-DeClaude, available when the repository is public" src="https://api.star-history.com/svg?repos=MrMarshalRF/mitnc-declaude&amp;type=date" />
+    <img alt="GitHub star history for MITNC-DeClaude" src="https://api.star-history.com/svg?repos=MrMarshalRF/mitnc-declaude&amp;type=date" />
   </picture>
 </a>
 
