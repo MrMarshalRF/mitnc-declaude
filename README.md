@@ -8,7 +8,7 @@ MITNC-DeClaude is an offline-first Rust library and executable wrapper for maint
 
 **License:** MIT-derived **source-available**, with a full **No Claude** restriction. Everyone else receives the permissions described in [LICENSE](LICENSE). This is not the standard MIT License or OSI-approved open source. Technical policy configuration does not waive the license restriction.
 
-The baseline [commit 83606f2](https://github.com/MrMarshalRF/mitnc-declaude/commit/83606f216831c4acfb783bbc3ec5d7f178ccaafc) passed [tests, formatting, lints and builds on Windows, Linux and macOS](https://github.com/MrMarshalRF/mitnc-declaude/actions/runs/52114364128). Local Windows checks also exercised the C and Python DLL consumers. This is a bounded implementation of the broader design; see [coverage and limits](#coverage-and-limits).
+The [CI workflow](https://github.com/MrMarshalRF/mitnc-declaude/actions/workflows/ci.yml) runs tests, formatting, lints, builds and packaging checks on Windows, Linux and macOS. Local Windows checks also exercised the C and Python DLL consumers. This is a bounded implementation of the broader design; see [coverage and limits](#coverage-and-limits).
 
 Binary dependency notices are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The project's own code and documentation use [MITNC](LICENSE).
 
