@@ -1,0 +1,17 @@
+[package]
+name = "mitnc-ffi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license-file = "../../LICENSE"
+description = "C ABI for explicit client access policies"
+
+[lib]
+name = "mitnc_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+mitnc-core = { path = "../mitnc-core", version = "0.1.0" }
+mitnc-local = { path = "../mitnc-local", version = "0.1.0" }
+serde_json = "1"
+

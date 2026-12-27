@@ -1,0 +1,11 @@
+[package]
+name = "mitnc-local"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Bounded offline local process and environment policy signals"
+license-file = "../../LICENSE"
+
+[dependencies]
+mitnc-core = { version = "0.1.0", path = "../mitnc-core" }
+sysinfo = { version = "=0.37.2", default-features = false, features = ["system"] }

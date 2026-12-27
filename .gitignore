@@ -1,0 +1,16 @@
+/target/
+/work/
+**/config-doctensa.toml
+**/config-doctensa.toml.lock
+**/config-doctensa.toml.history/
+**/config-doctensa.toml.*.tmp
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+*.p12
+*.log
+*.sqlite
+*.sqlite-*
+

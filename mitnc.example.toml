@@ -1,0 +1,29 @@
+[policy]
+mode = "enforce"
+threshold = 100
+fail_closed = false
+
+[detectors]
+env_vars = true
+process_ancestry = true
+cidr_blocklist = true
+http_and_mcp_headers = true
+anthropic_id_prefixes = true
+payload_signatures = true
+# Unimplemented probes must remain false; enabling them is an explicit error.
+live_session_mtime = false
+parent_socket_probe = false
+shell_snapshot_probe = false
+integrity_canary = false
+
+[network]
+trusted_proxies = []
+forwarded_header = "x-forwarded-for"
+additional_cidrs = []
+max_cache_age_hours = 168
+# Optional, relative to the process working directory:
+# cache_path = "cidrs.json"
+
+[allowlist]
+ips = []
+

@@ -1,0 +1,12 @@
+[package]
+name = "mitnc-exec"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license-file = "../../LICENSE"
+description = "Explicit local client policy wrapper for existing executables"
+
+[dependencies]
+mitnc = { path = "../..", version = "0.1.0" }
+serde_json = "1"
+

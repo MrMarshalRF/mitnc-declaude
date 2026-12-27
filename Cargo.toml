@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [".", "crates/mitnc-core", "crates/mitnc-local", "crates/mitnc-net", "crates/mitnc-ffi", "crates/mitnc-exec"]
+
+[package]
+name = "mitnc"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Offline-first, explicit client access policies for local programs and services"
+license-file = "LICENSE"
+repository = "https://github.com/MrMarshalRF/mitnc-declaude"
+readme = "README.md"
+
+[dependencies]
+mitnc-core = { path = "crates/mitnc-core", version = "0.1.0" }
+mitnc-local = { path = "crates/mitnc-local", version = "0.1.0" }
+
+[profile.release]
+lto = "thin"
+strip = true
+

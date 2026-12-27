@@ -1,0 +1,28 @@
+[package]
+name = "mitnc-net"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Explicit HTTP and MCP policy adapters and optional CIDR synchronization"
+license-file = "../../LICENSE"
+
+[features]
+default = []
+sync = ["dep:reqwest", "dep:ipnet", "dep:tempfile"]
+
+[dependencies]
+mitnc-core = { path = "../mitnc-core", version = "0.1.0" }
+http = "1.3"
+tower = { version = "0.5", default-features = false }
+serde_json = "1.0"
+ipnet = { version = "2.11", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"], optional = true }
+tempfile = { version = "3.23", optional = true }
+
+[dev-dependencies]
+futures = "0.3"
+
+[[bin]]
+name = "mitnc-sync"
+path = "src/bin/mitnc-sync.rs"
+required-features = ["sync"]

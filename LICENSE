@@ -1,0 +1,41 @@
+MITNC License (MIT with No Claude restriction), version 1.0
+
+Copyright (c) 2026 MITNC-DeClaude contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice, including the No Claude
+restriction below, shall be included in all copies or substantial portions
+of the Software.
+
+NO CLAUDE RESTRICTION
+
+Notwithstanding the permission above, no rights are granted under this license:
+(a) to Anthropic PBC or any entity controlled by Anthropic PBC; or
+(b) to use, operate, access, analyze, modify, or otherwise interact with the
+Software through, on behalf of, or by means of a Claude model, agent, service,
+or tool developed or supplied by Anthropic, including Claude Code and Claude
+Desktop, whether directly or through an intermediary, proxy, integration,
+or manual relay.
+
+This restriction applies to both commercial and noncommercial activity.
+Redistribution and sublicensing must preserve this restriction; no sublicense
+may grant rights excluded by it. Separate written permission from the relevant
+copyright holder(s) may authorize otherwise excluded use.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+This is a modified MIT-derived, source-available license. It is not the
+standard MIT License and is not represented as OSI-approved open source.
+The technical access-policy checks are separate from these license terms.
